@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6419" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-641-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.communitymonetaryintermediation" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6419" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6419" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Monetary Intermediation Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 6419 monetary intermediation actors covering account intake, AML/KYC compliance, sanctions screening, settlement posting, and interbank-message dispatch." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/community-monetary-intermediation-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6419 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6419: cloud-itonami-isic-6419" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6419ToRepositoryAnchor",
+    "fromObject": "Isic6419SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6419ToCanonicalParent",
+    "fromObject": "Isic6419SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 16 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6419-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AccountIntakeRecord": "entityId",
-  "ComplianceAssessment": "entityId",
-  "SanctionsScreeningResult": "entityId",
-  "SettlementPosting": "entityId",
-  "InterbankMessage": "entityId",
-  "GovernorPolicy": "entityId"
+  "Isic6419SchemeEntry": "schemeEntryId",
+  "Isic6419ConceptNode": "conceptNodeId",
+  "Isic6419CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6419Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-account-intake": {
-    "objectType": "AccountIntakeRecord",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6419SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-compliance-assessment": {
-    "objectType": "ComplianceAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic6419ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "execute-sanctions-screening": {
-    "objectType": "SanctionsScreeningResult",
-    "primaryKey": "entityId"
-  },
-  "post-settlement-entry": {
-    "objectType": "SettlementPosting",
-    "primaryKey": "entityId"
-  },
-  "dispatch-interbank-message": {
-    "objectType": "InterbankMessage",
-    "primaryKey": "entityId"
-  },
-  "activate-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6419CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

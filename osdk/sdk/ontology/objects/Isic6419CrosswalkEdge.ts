@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceAssessment } from './ComplianceAssessment.js';
+import type { Isic6419ConceptNode } from './Isic6419ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AccountIntakeRecord {
+export namespace Isic6419CrosswalkEdge {
   export type PropertyKeys =
-    | 'applicantName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ibanNumber'
-    | 'initialDepositAmount'
-    | 'isCorporateEntity'
-    | 'submissionTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly intakeRecords: ComplianceAssessment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6419ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicantName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicantName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace AccountIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace AccountIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IbanNumber'
+     *   display name: 'MappingRelation'
      */
-    readonly ibanNumber: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InitialDepositAmount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly initialDepositAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCorporateEntity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isCorporateEntity: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AccountIntakeRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AccountIntakeRecord, AccountIntakeRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6419CrosswalkEdge, Isic6419CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccountIntakeRecord.Props = keyof AccountIntakeRecord.Props,
-  > = $Osdk.Instance<AccountIntakeRecord, OPTIONS, K>;
+    K extends keyof Isic6419CrosswalkEdge.Props = keyof Isic6419CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6419CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccountIntakeRecord.Props = keyof AccountIntakeRecord.Props,
+    K extends keyof Isic6419CrosswalkEdge.Props = keyof Isic6419CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AccountIntakeRecord extends $ObjectTypeDefinition {
+export interface Isic6419CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AccountIntakeRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic6419CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AccountIntakeRecord.ObjectSet;
-    props: AccountIntakeRecord.Props;
-    linksType: AccountIntakeRecord.Links;
-    strictProps: AccountIntakeRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AccountIntakeRecord';
-    description: 'Represents a new account application submitted through the open-account BPMN process, capturing depositor identity and initial deposit details.';
-    displayName: 'Account Intake Record';
+    objectSet: Isic6419CrosswalkEdge.ObjectSet;
+    props: Isic6419CrosswalkEdge.Props;
+    linksType: Isic6419CrosswalkEdge.Links;
+    strictProps: Isic6419CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6419CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6419 concepts to external registries.';
+    displayName: 'ISIC-6419 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface AccountIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecords: $ObjectMetadata.Link<ComplianceAssessment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6419ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicantName'
+       *   display name: 'CanonicalTargetId'
        */
-      applicantName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface AccountIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface AccountIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IbanNumber'
+       *   display name: 'MappingRelation'
        */
-      ibanNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InitialDepositAmount'
+       *   display name: 'OntologyVerificationState'
        */
-      initialDepositAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCorporateEntity'
+       *   display name: 'RepositoryAnchorId'
        */
-      isCorporateEntity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AccountIntakeRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AccountIntakeRecord';
+    rid: 'ri.Isic6419CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AccountIntakeRecord = {
+export const Isic6419CrosswalkEdge = {
   type: 'object',
-  apiName: 'AccountIntakeRecord',
+  apiName: 'Isic6419CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AccountIntakeRecord',
+    rid: 'ri.Isic6419CrosswalkEdge',
   },
-} satisfies AccountIntakeRecord & { internalDoNotUseMetadata: { rid: string } } as AccountIntakeRecord;
+} satisfies Isic6419CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6419CrosswalkEdge;
